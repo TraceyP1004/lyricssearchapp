@@ -52,13 +52,18 @@ function showDataUnsafe(lyrics) {
                 ? `<button class="btn" onclick="getMoreSongs('${lyrics.prev}')">Prev</button>`
                 : ''
         }
+           ${
+        lyrics.next
+          ? `<button class="btn" onclick="getMoreSongs('${lyrics.next}')">Next</button>`
+          : ''
+      }
         `;
     } else {
         more.innerHTML = '';
       }
 }
 
-function showDataSafe(lyrics) {
+function showData(lyrics) {
     result.innerHTML = '';
     more.innerHTML = '';
 
@@ -67,6 +72,15 @@ function showDataSafe(lyrics) {
 
     lyrics.data.forEach((song) => {
         const li = document.createElement('li');
+
+        if (song.artist.picture) {
+            const image = document.createElement('img');
+            image.className = 'artist-picture';
+            image.src = song.artist.picture;
+            image.alt = `${song.artist.name} artist picture`;
+            image.loading = 'lazy';
+            li.appendChild(image);
+        }
 
         const span = document.createElement('span');
 
